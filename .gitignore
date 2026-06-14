@@ -1,0 +1,21 @@
+# Credentials and local data
+config/credentials.properties
+data/
+logs/
+*.db
+
+# Build outputs
+backend/target/
+frontend/dist/
+frontend/node_modules/
+electron/node_modules/
+electron/dist/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

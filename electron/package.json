@@ -1,0 +1,29 @@
+{
+  "name": "sangam-trading-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.sangam.trading.ai",
+    "productName": "Sangam Trading AI",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "../backend/target/trading212-ai-1.0.0.jar"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  }
+}
