@@ -72,7 +72,7 @@ public class CredentialsProperties {
             props.setProperty("llm.nim.api_key", llmKey);
         }
         try (var out = Files.newOutputStream(path)) {
-            props.store(out, "Sangam Trading AI - do not commit real credentials");
+            props.store(out, "Shishya Trading AI - do not commit real credentials");
         }
         this.apiKey = key;
         this.apiSecret = secret;

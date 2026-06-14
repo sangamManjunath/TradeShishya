@@ -22,11 +22,22 @@ export default function LoginPage() {
   const [message, setMessage] = useState<{ type: 'error' | 'success'; text: string } | null>(null);
   const [loading, setLoading] = useState(false);
 
+  const validateLlmApiKey = () => {
+    if (llmApiKey.trim() === '') {
+      setMessage({ type: 'error', text: 'LLM API key is required' });
+      return false;
+    }
+    return true;
+  };
+
   const handleTest = async () => {
+    if (!validateLlmApiKey()) {
+      return;
+    }
     setLoading(true);
     setMessage(null);
     try {
-    const { data } = await authApi.test({ apiKey, apiSecret, mode, llmApiKey });
+      const { data } = await authApi.test({ apiKey, apiSecret, mode, llmApiKey });
       if (data.success) {
         if (data.mode) {
           setMode(data.mode);
@@ -44,10 +55,13 @@ export default function LoginPage() {
   };
 
   const handleSave = async () => {
+    if (!validateLlmApiKey()) {
+      return;
+    }
     setLoading(true);
     setMessage(null);
     try {
-    const { data } = await authApi.setup({ apiKey, apiSecret, mode, llmApiKey });
+      const { data } = await authApi.setup({ apiKey, apiSecret, mode, llmApiKey });
       if (data.success) {
         const savedMode = data.mode || mode;
         setMode(savedMode);
@@ -107,17 +121,18 @@ export default function LoginPage() {
           </label>
         </div>
         <div className="form-group">
-          <label htmlFor="llmApiKey">LLM (NIM) API Key</label>
+          <label htmlFor="llmApiKey">LLM (NIM) API Key <span style={{ color: 'var(--danger)' }}>*</span></label>
           <input
             id="llmApiKey"
             type="text"
             value={llmApiKey}
             onChange={(e) => setLlmApiKey(e.target.value)}
-            placeholder="(optional) llm.nim.api_key"
+            placeholder="LLM API key"
             autoComplete="off"
+            required
           />
           <p style={{ fontSize: '0.8rem', color: 'var(--muted)', marginTop: '0.5rem' }}>
-            Optional: provide the `llm.nim.api_key` when using the NIM LLM provider.
+            Required: provide the `llm.nim.api_key` when using the NIM LLM provider.
           </p>
         </div>
         <div className="form-group">

@@ -21,7 +21,7 @@ function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="layout">
       <aside className="sidebar">
-        <h1>Sangam Trading AI</h1>
+        <h1>Shishya Trading AI</h1>
         <nav>
           <NavLink to="/" end>Dashboard</NavLink>
           <NavLink to="/history">Trade History</NavLink>
@@ -67,7 +67,7 @@ export default function App() {
   if (!authReady) {
     return (
       <div className="main" style={{ padding: '2rem' }}>
-        <p>Loading Sangam Trading AI…</p>
+        <p>Loading Shishya Trading AI…</p>
       </div>
     );
   }

@@ -37,12 +37,16 @@ public class AuthController {
     @PostMapping("/test")
     public Map<String, Object> testConnection(@RequestBody(required = false) Map<String, String> body) {
         if (body != null && body.containsKey("apiKey") && body.containsKey("apiSecret")) {
+            String llmKey = body.getOrDefault("llmApiKey", "").trim();
+            if (llmKey.isBlank()) {
+                return Map.of("success", false, "message", "LLM API key is required");
+            }
             try {
                 credentials.save(
                         body.get("apiKey").trim(),
                         body.get("apiSecret").trim(),
                         body.getOrDefault("mode", "demo"),
-                        body.getOrDefault("llmApiKey", ""));
+                        llmKey);
                 responseCache.invalidateAll();
             } catch (Exception e) {
                 return Map.of("success", false, "message", "Failed to save: " + e.getMessage());
@@ -68,8 +72,12 @@ public class AuthController {
             return ResponseEntity.badRequest()
                     .body(Map.of("success", false, "message", "API key and secret are required"));
         }
+        if (llmKey == null || llmKey.isBlank()) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("success", false, "message", "LLM API key is required"));
+        }
         try {
-            credentials.save(key.trim(), secret.trim(), mode, llmKey != null ? llmKey.trim() : "");
+            credentials.save(key.trim(), secret.trim(), mode, llmKey.trim());
             responseCache.invalidateAll();
             Map<String, Object> test = trading212Client.testConnection();
             return ResponseEntity.ok(test);

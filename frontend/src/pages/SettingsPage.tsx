@@ -71,7 +71,7 @@ export default function SettingsPage() {
       </div>
       <div className="card">
         <h3>About</h3>
-        <p>Sangam Trading AI v1.0.0</p>
+        <p>Shishya Trading AI v1.0.0</p>
         <p>Data: <code>./data/</code> · Logs: <code>./logs/trading.log</code></p>
         <p className="disclaimer" style={{ marginTop: '1rem' }}>
           <strong>IMPORTANT DISCLAIMER</strong><br />

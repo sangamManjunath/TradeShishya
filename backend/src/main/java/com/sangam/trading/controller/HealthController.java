@@ -10,6 +10,6 @@ public class HealthController {
 
     @GetMapping("/api/health")
     public Map<String, String> health() {
-        return Map.of("status", "UP", "app", "Sangam Trading AI");
+        return Map.of("status", "UP", "app", "Shishya Trading AI");
     }
 }
